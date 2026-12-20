@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Gleam – Free AI Image Generator &amp; Photo Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gleam is a free AI image generator and photo studio. Describe what you want to see, get an image, remove or blur backgrounds and share with friends. No sign-up. Installs like an app.">
+<meta name="keywords" content="AI image generator, free AI art, text to image, AI photo editor, background remover, AI background changer, Gleam">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#212121"><meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest" id="manifestLink">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://image.pollinations.ai" crossorigin><link rel="preconnect" href="https://aihorde.net" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gleam">
+<link rel="canonical" href="https://gleemy.netlify.app/"><link rel="alternate" hreflang="x-default" href="https://gleemy.netlify.app/"><meta name="application-name" content="Gleam"><meta property="og:url" content="https://gleemy.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gleam"><meta property="og:title" content="Gleam – Free AI Image Generator &amp; Photo Studio"><meta property="og:description" content="Describe what you want to see. Get an image. Edit and share. Free in your browser."><meta property="og:image" content="https://gleemy.netlify.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gleam, a free AI image studio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gleemy.netlify.app/og-image.png"><meta name="twitter:title" content="Gleam – Free AI Image Generator &amp; Photo Studio">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gleam","url":"https://gleemy.netlify.app/","image":"https://gleemy.netlify.app/og-image.png","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI image generator and photo studio."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Gleam free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free generation uses open servers. Add your own API key for faster models."}},{"@type":"Question","name":"Are my creations private?","acceptedAnswer":{"@type":"Answer","text":"Your history stays in your browser. Prompts go to the AI service you choose."}}]}]}</script>
+<script>window.GLEAM_CONFIG=window.GLEAM_CONFIG||{site:"https://gleemy.netlify.app",whatsapp:"",price:"$20.98",seats:100,months:12,benefits:["1 year of Gleam membership","Priority help on WhatsApp","Early access to new features"]};</script>
+<script>try{var p=JSON.parse(localStorage.getItem("gleam_prefs")||"{}"),t=p.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#212121;--side:#171717;--elev:#2f2f2f;--hov:#2a2a2a;--hov2:#383838;--ln:rgba(255,255,255,.08);--t1:#ececec;--t2:#b4b4b4;--t3:#8e8e8e;--cta:#fff;--ctat:#0d0d0d;--err:#ff9a9a;--acc:#8b7cff;--tap:44px;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+[data-theme=light]{--bg:#fff;--side:#f9f9f9;--elev:#f4f4f4;--hov:#ececec;--hov2:#e3e3e3;--ln:rgba(0,0,0,.08);--t1:#0d0d0d;--t2:#5d5d5d;--t3:#6b6b6b;--cta:#0d0d0d;--ctat:#fff;--err:#b3261e;color-scheme:light}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--t1);font:16px/1.6 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);height:100dvh;transition:grid-template-columns .22s var(--ease)}
+.app.collapsed{grid-template-columns:0 minmax(0,1fr)}.app.collapsed .side{border-right-width:0;visibility:hidden;transition:visibility 0s .22s}
+.side{background:var(--side);display:flex;flex-direction:column;overflow:hidden;min-width:0;border-right:1px solid var(--ln)}
+.side>*{width:260px}
+.side-h{display:flex;align-items:center;gap:6px;padding:8px}
+.newbtn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 12px;border-radius:12px;font-size:15px;font-weight:500;white-space:nowrap}
+.newbtn:hover,.icon:hover,.sitem:hover,.hitem:hover{background:var(--hov)}
+.newbtn kbd{margin-left:auto;font:10.5px ui-monospace,monospace;color:var(--t3);border:1px solid var(--ln);border-radius:6px;padding:0 4px;flex:none}
+.hist{flex:1;overflow-y:auto;padding:4px 8px}
+.hg{font-size:12px;font-weight:600;color:var(--t3);padding:14px 12px 4px}
+.hitem{display:flex;align-items:center;width:100%;min-height:var(--tap);border-radius:12px;padding:0 4px 0 12px;text-align:left;gap:4px}
+.hitem.on{background:var(--hov2)}.hitem .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.hitem .del{opacity:0;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--t2)}
+.hitem:hover .del,.hitem:focus-within .del,.hitem .del:focus-visible{opacity:1}.hitem .del:hover{background:var(--hov2);color:var(--err)}
+@media(hover:none){.hitem .del{opacity:1}}
+.hempty{padding:16px 12px;color:var(--t3);font-size:14px}
+.side-f{padding:8px;border-top:1px solid var(--ln)}
+.sitem{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:0 12px;border-radius:12px;font-size:14.5px;text-align:left}
+.sitem small{margin-left:auto;color:var(--t3);font-size:12px}
+.backdrop{display:none}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.top{height:52px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--bg);z-index:5}
+.sp{flex:1}
+.icon{width:var(--tap);height:var(--tap);border-radius:12px;display:grid;place-items:center;color:var(--t1)}
+.pill{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:99px;font-size:15px;font-weight:500;color:var(--t1)}
+.pill:hover{background:var(--hov)}.pill.bd{border:1px solid var(--ln)}
+.pill .i{width:16px;height:16px;color:var(--t2)}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--cta);color:var(--ctat);font-size:12px;line-height:1.3;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:90;font-weight:500}
+[data-up]:hover::after,[data-up]:focus-visible::after{top:auto!important;bottom:calc(100% + 4px)}
+@media(hover:none){[data-tip]::after{display:none!important}}
+.stream{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.col{max-width:768px;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:22px;min-height:100%}
+.welcome{margin:auto 0;text-align:center;padding:24px 0}
+.welcome .logo{width:56px;height:56px;margin:0 auto 18px}
+.welcome h1{font-size:28px;font-weight:600;line-height:1.25}.welcome p{color:var(--t2);margin-top:6px}
+.starters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;text-align:left}
+.starter{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;min-height:var(--tap);transition:background .15s,transform .15s}
+.starter:hover{background:var(--hov);transform:translateY(-1px)}.starter b{display:block;font-weight:600}.starter span{display:block;font-size:14px;color:var(--t2);line-height:1.4;margin-top:2px}
+.invite{background:var(--elev);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin-bottom:22px;text-align:left;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.invite p{flex:1;min-width:200px;margin:0;color:var(--t1)}
+.btn{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);font-size:15px;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--hov)}.btn.cta{background:var(--cta);color:var(--ctat);border-color:transparent}.btn.cta:hover{opacity:.9;background:var(--cta)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.msg{animation:up .22s var(--ease)}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.msg.user{align-self:flex-end;max-width:85%}.bubble{background:var(--elev);border-radius:24px;padding:10px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble img{display:block;max-width:240px;width:100%;border-radius:14px;margin:4px 0}
+.msg.ai{align-self:flex-start;width:100%}
+.imgcard{width:min(100%,560px)}
+.imgcard .fr{border-radius:16px;overflow:hidden;background:var(--elev);border:1px solid var(--ln)}
+.imgcard img{display:block;width:100%;height:auto;cursor:zoom-in}
+.acts{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.act{min-height:var(--tap);display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:12px;color:var(--t2);font-size:14px}.act:hover{background:var(--hov);color:var(--t1)}
+.aitext{white-space:pre-wrap;overflow-wrap:anywhere}.note{color:var(--t3);font-size:14px;font-style:italic}
+.pend{width:min(100%,512px)}.pend .sk{border-radius:16px;position:relative;overflow:hidden;background:var(--elev)}
+.pend .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%) 0 0/250% 100%;animation:sh 1.6s linear infinite}
+[data-theme=light] .pend .sk::after{background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.06) 50%,transparent 70%) 0 0/250% 100%}
+@keyframes sh{to{background-position:-150% 0}}
+.pulse{display:flex;align-items:center;gap:10px;color:var(--t2);font-size:14.5px;margin-top:10px}
+.pulse i{width:12px;height:12px;border-radius:50%;background:var(--t1);animation:pl 1.2s ease-in-out infinite}@keyframes pl{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1);opacity:1}}
+.err{border:1px solid var(--ln);border-radius:16px;padding:14px 16px;background:var(--elev);max-width:560px}.err p{color:var(--err);margin-bottom:10px}.err .r{display:flex;gap:8px;flex-wrap:wrap}
+.cw{flex:none;padding:0 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%)}
+.composer{max-width:768px;margin:0 auto;background:var(--elev);border-radius:26px;padding:10px 10px 8px 14px;border:1px solid var(--ln);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.composer textarea{width:100%;background:none;border:0;resize:none;outline:0;padding:6px 4px;max-height:160px;min-height:30px;display:block;line-height:1.5}
+.composer textarea::placeholder{color:var(--t3)}
+.crow{display:flex;align-items:center;gap:4px;margin-top:2px;flex-wrap:wrap}
+.crow .pill{padding:0 12px;font-size:14px;border:1px solid var(--ln)}
+.send{width:var(--tap);height:var(--tap);border-radius:50%;background:var(--cta);color:var(--ctat);display:grid;place-items:center;margin-left:auto;transition:opacity .15s,transform .15s}
+.send:hover:not([disabled]){transform:scale(1.05)}.send[disabled]{opacity:.35;cursor:not-allowed}
+.fine{text-align:center;font-size:12px;color:var(--t3);margin:6px auto 0;max-width:768px}
+.menu{position:fixed;z-index:80;min-width:220px;max-width:calc(100vw - 16px);background:var(--elev);border:1px solid var(--ln);border-radius:16px;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,.35);animation:pop .16s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);padding:0 12px;border-radius:10px;text-align:left;font-size:15px}.menu button:hover,.menu button:focus-visible{background:var(--hov2)}
+.menu small{display:block;color:var(--t3);font-size:12px}.menu button>span{flex:1}.menu .i{width:16px}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.modal.show{display:flex}
+.mbox{background:var(--bg);border:1px solid var(--ln);border-radius:24px;width:min(520px,100%);max-height:92dvh;overflow:auto;padding:22px;animation:pop .22s var(--ease)}
+.mbox h2{font-size:20px;font-weight:600;margin-bottom:4px}.mbox .sub{color:var(--t2);font-size:14.5px;margin-bottom:14px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;margin-top:10px}.field label{font-size:13.5px;color:var(--t2)}
+.field input,.field select,.sinput{background:var(--elev);border:1px solid var(--ln);border-radius:12px;min-height:var(--tap);padding:0 12px;width:100%}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace!important;font-size:14px}
+.plist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pi{display:flex;align-items:center;gap:8px;background:var(--elev);border-radius:12px;padding:0 4px 0 12px;font-size:14px}.pi span{flex:1;min-height:var(--tap);display:flex;align-items:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:var(--tap);padding:0 14px;border-radius:99px;border:1px solid var(--ln);font-size:14px}.chip:hover,.chip[aria-pressed=true]{background:var(--hov2)}.chip[aria-pressed=true]{border-color:var(--t2)}
+.sharep{display:flex;gap:12px;align-items:center;background:var(--elev);border-radius:16px;padding:10px;margin-bottom:12px}.sharep img{width:72px;height:72px;object-fit:cover;border-radius:10px}.sharep p{font-size:14px;color:var(--t2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sgrid .btn{width:100%}
+.steps{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:10px;margin:10px 0}.steps li{counter-increment:s;display:flex;gap:12px;align-items:center}.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--hov2);display:grid;place-items:center;font-weight:600;flex:none}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:75;display:none;place-items:center;padding:20px;cursor:zoom-out}.lb.show{display:grid}.lb img{max-width:100%;max-height:92dvh;border-radius:14px}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--cta);color:var(--ctat);padding:10px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.22s var(--ease);z-index:100;max-width:92vw;text-align:center;font-size:14.5px;display:flex;gap:10px;align-items:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast button{color:inherit;text-decoration:underline;min-height:32px;pointer-events:auto}
+.veil{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;place-items:center;font-size:22px;font-weight:600;color:#fff;border:3px dashed #fff;margin:10px;border-radius:24px;pointer-events:none}.veil.on{display:grid}
+/* studio */
+.studio .sbox{width:min(1120px,100%);height:min(860px,94dvh);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.sbar{display:flex;align-items:center;gap:2px;padding:6px 8px 6px 18px;border-bottom:1px solid var(--ln)}.sbar h2{font-size:17px;margin:0;white-space:nowrap}
+.sbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.sstage{position:relative;display:grid;place-items:center;min-height:0;padding:12px;background:var(--side);overflow:hidden}
+#scv{display:block;touch-action:none;cursor:grab;border-radius:6px;background:repeating-conic-gradient(#808080 0 25%,#b0b0b0 0 50%) 0 0/20px 20px}
+#scv:active{cursor:grabbing}
+.sbusy{position:absolute;left:14px;right:14px;top:14px;background:var(--elev);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.sbusy i{display:block;height:4px;border-radius:9px;background:var(--hov2);overflow:hidden}.sbusy b{display:block;height:100%;width:0;background:var(--cta);transition:width .25s}
+.spanel{overflow-y:auto;padding:14px 16px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:18px}
+.spanel h3{font-size:13px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.sl{margin-bottom:8px}.sl .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--t2)}.sl output{font-variant-numeric:tabular-nums;color:var(--t1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:var(--hov2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--cta);border:2px solid var(--bg)}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:var(--hov2)}input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cta);border:2px solid var(--bg)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.sw button{aspect-ratio:1;min-height:var(--tap);border-radius:12px;border:2px solid transparent}.sw button[aria-pressed=true]{border-color:var(--t1)}
+.sfoot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--ln);justify-content:flex-end}
+@media(max-width:900px){.studio .sbox{height:100dvh;max-height:none;width:100%;border-radius:0;border:0}.studio.modal{padding:0}.sbody{grid-template-columns:1fr;grid-template-rows:38dvh minmax(0,1fr)}.spanel{border-left:0;border-top:1px solid var(--ln)}.sfoot{flex-wrap:nowrap;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}.sfoot .btn{padding:0 12px;font-size:14px;flex:1 1 auto}.sfoot .i,.mo-hide{display:none}.sfoot .cta{flex:2 1 auto}}
+@media(max-width:767px){
+ .app,.app.collapsed{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:60;transform:translateX(-100%);transition:transform .22s var(--ease);box-shadow:0 0 40px rgba(0,0,0,.5)}.side>*{width:100%}
+ .app.drawer .side{transform:none}
+ .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .22s}.app.drawer .backdrop{opacity:1;pointer-events:auto}
+ .starters{grid-template-columns:1fr}.welcome h1{font-size:26px}.shname{display:none}
+}
+
+.side-n{padding:0 8px 4px}.sitem[aria-current=true],.newbtn[aria-current=true]{background:var(--hov2)}
+.explore{flex:1;min-height:0;display:none;flex-direction:column}.main[data-view=explore] .explore{display:flex}.main[data-view=explore] .stream,.main[data-view=explore] .cw{display:none}
+.exh{padding:8px 16px 0;width:100%;max-width:1100px;margin:0 auto}
+#exForm{display:flex;gap:8px;align-items:center;background:var(--elev);border:1px solid var(--ln);border-radius:26px;padding:6px 6px 6px 16px}
+#exForm:focus-within{border-color:var(--acc)}#exForm input{flex:1;min-width:0;background:none;border:0;outline:0;min-height:44px;font-size:16px}
+#exCats{margin:10px 0 2px}
+.exb{flex:1;overflow-y:auto;padding:10px 16px 48px}#exInner{max-width:1100px;margin:0 auto}
+.xgrid{columns:230px;column-gap:12px}
+.xt{break-inside:avoid;margin:0 0 12px;position:relative;border-radius:16px;overflow:hidden;background:var(--elev);border:1px solid var(--ln);animation:up .22s var(--ease)}
+.xt img{display:block;width:100%;height:auto;cursor:zoom-in;min-height:90px;background:var(--hov)}
+.xt .xa{position:absolute;left:0;right:0;bottom:34px;display:flex;gap:4px;justify-content:flex-end;padding:30px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity .15s}
+.xt:hover .xa,.xt:focus-within .xa{opacity:1}@media(hover:none){.xt .xa{opacity:1}}
+.xa button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center}.xa button:hover{background:rgba(255,255,255,.34)}
+.xcap{padding:6px 10px 8px;font-size:12.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:34px}
+.xsk{break-inside:avoid;margin:0 0 12px;border-radius:16px;background:var(--elev);position:relative;overflow:hidden}
+.xsk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%) 0 0/250% 100%;animation:sh 1.6s linear infinite}
+[data-theme=light] .xsk::after{background:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.06) 50%,transparent 70%) 0 0/250% 100%}
+.xstat{color:var(--t2);font-size:14px;margin:12px 2px}.xai{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--elev);border:1px solid var(--ln);border-radius:16px;padding:10px 10px 10px 16px;margin:6px 0 12px}.xai span{flex:1;min-width:180px}
+.xmore{display:flex;justify-content:center;margin:12px 0}.xempty{text-align:center;padding:40px 12px;color:var(--t2)}.xempty h3{color:var(--t1);font-size:20px;margin-bottom:6px}
+.xhero{text-align:center;padding:28px 0 8px}.xhero h1{font-size:28px;font-weight:600}.xhero p{color:var(--t2);margin-top:6px}
+.spark{background:var(--elev);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:0 0 14px;text-align:left}
+.sparkh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px;font-weight:600;color:var(--t2)}.sparkh span{display:inline-flex;align-items:center;gap:6px}.sparkh .i{width:16px;height:16px}
+.streak{color:#ffb36b}.spark p{margin:8px 0 10px;color:var(--t1)}
+.promo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px dashed var(--ln);border-radius:16px;padding:12px 14px;margin-top:22px;text-align:left}.promo>div{flex:1;min-width:190px}.promo b{display:block}.promo span{display:block;font-size:14px;color:var(--t2)}
+.wa{width:44px;height:44px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;flex:none}.wa .i{width:24px;height:24px}
+.wabtn{background:#25d366;color:#06240f;border-color:transparent;font-weight:650}.wabtn:hover{background:#2fe173}
+.memh{display:flex;align-items:center;gap:12px;margin-bottom:6px}.memh h2{margin:0}
+.ben{list-style:none;padding:0;margin:8px 0 6px;display:flex;flex-direction:column;gap:6px}.ben li{display:flex;gap:10px;align-items:flex-start}.ben li::before{content:"";width:18px;height:18px;margin-top:3px;flex:none;border-radius:50%;background:#25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.err-t{color:var(--err);font-size:14px;margin-top:8px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sw5{min-height:110px;border-radius:14px;display:flex;align-items:flex-end;justify-content:center;padding:8px 2px;font-size:12px;font-weight:650;border:1px solid var(--ln)}
+.credit{font-size:12.5px;color:var(--t3);margin-top:4px;overflow-wrap:anywhere}
+#micBtn.rec{color:#fff;background:#e5484d;animation:recp 1.2s ease-in-out infinite}@keyframes recp{50%{box-shadow:0 0 0 8px rgba(229,72,77,.25)}}
+.ipop{position:fixed;z-index:85;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--elev);border:1px solid var(--ln);border-radius:20px;padding:12px 44px 12px 12px;box-shadow:0 18px 60px rgba(0,0,0,.45);animation:ipin .4s var(--ease)}
+@keyframes ipin{from{opacity:0;transform:translate(-50%,24px)}}.ipop img{border-radius:12px;flex:none}.ipt{flex:1;min-width:180px;display:flex;flex-direction:column;line-height:1.35}.ipt span{font-size:13.5px;color:var(--t2)}
+.ipb{display:flex;gap:8px;margin-left:auto}.ipx{position:absolute;top:2px;right:2px}
+@media(max-width:480px){.ipb{width:100%}.ipb .btn{flex:1}.ipop{padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#ff7ab8"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="url(#lgG)"/><path d="M43.500 22.400A15 15 0 1 0 47 32H34" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.500"/><path d="M9 4v16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="2.500" fill="currentColor"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.700-5.600L20 8M20 4v4h-4M20 12a8 8 0 01-13.700 5.600L4 16M4 20v-4h4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0M16 4.500a3.500 3.500 0 010 7M18 14a6 6 0 013.500 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 17h5zM16 7l5 10h-5z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L16 8M14 6l4 4M18 3v3M16.500 4.500h3M6 4v2M5 5h2M20 15v2M19 16h2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.500 7l8.500 6 8.500-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21M9 21h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800L3.500 9.700l5.900-.8z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 01-10 0c0-2 1-3.200 2-4.200.2 1.500 1 2.200 1.800 2.500C10.500 8.500 11 5.500 12 3z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.400 0 2-.9 2-1.800 0-1.200-1-1.500-1-2.700 0-1 .8-1.500 1.700-1.500H17a4 4 0 004-4c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1.100"/><circle cx="10" cy="7.200" r="1.100"/><circle cx="14.500" cy="7.200" r="1.100"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 00-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1012 3.500z"/><path d="M9 8.500c0 3.200 2.800 6 6 6l1.300-1.400-2-1-.9.800c-.8-.3-1.600-1.100-2-2l.8-.9-1-2z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Sidebar">
+    <div class="side-h">
+      <button class="icon" id="sideClose" type="button" aria-label="Close sidebar" data-tip="Close sidebar"><svg class="i"><use href="#i-side"/></svg></button>
+      <button class="newbtn" id="newSide" type="button"><svg class="i"><use href="#i-plus"/></svg>New creation<kbd>⇧⌘O</kbd></button>
+    </div>
+    <div class="side-n"><button class="sitem" id="exploreBtn" type="button" aria-current="false"><svg class="i"><use href="#i-search"/></svg>Explore images</button></div>
+    <nav class="hist" id="hist" aria-label="Your creations"></nav>
+    <div class="side-f">
+      <button class="sitem" id="keysBtn" type="button"><svg class="i"><use href="#i-key"/></svg>Keys<small>Optional faster AI</small></button>
+      <button class="sitem" id="themeBtn" type="button"><svg class="i" id="themeIc"><use href="#i-sun"/></svg><span id="themeTx">Light theme</span></button>
+      <button class="sitem" id="installBtn" type="button"><svg class="i"><use href="#i-app"/></svg>Install app</button>
+      <button class="sitem" id="inviteBtn" type="button"><svg class="i"><use href="#i-users"/></svg>Invite friends</button>
+      <button class="sitem" id="memBtn" type="button"><svg class="i"><use href="#i-star"/></svg>Founding member</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon" id="sideOpen" type="button" aria-label="Open sidebar" data-tip="Open sidebar" hidden><svg class="i"><use href="#i-side"/></svg></button>
+      <button class="pill" id="modelBtn" type="button" aria-haspopup="menu" aria-label="Choose AI model"><span id="modelTx">Gleam Free • Unlimited</span><svg class="i"><use href="#i-chev"/></svg></button>
+      <span class="sp"></span>
+      <button class="pill bd" id="shareTop" type="button" aria-label="Share with a friend"><svg class="i"><use href="#i-share"/></svg><span class="shname">Share</span></button>
+      <button class="icon" id="newTop" type="button" aria-label="New creation" data-tip="New creation"><svg class="i"><use href="#i-plus"/></svg></button>
+    </header>
+    <section class="explore" id="explore" aria-label="Explore images">
+      <div class="exh">
+        <form id="exForm" role="search" autocomplete="off"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="exQ" type="search" maxlength="100" placeholder="Search any image: sunset, cat, Eiffel Tower…" aria-label="Search images"><button class="btn cta" id="exGo" type="submit">Search</button></form>
+        <div class="chips" id="exCats" role="group" aria-label="Image type"></div>
+      </div>
+      <div class="exb" id="exBody" aria-live="polite"><div id="exInner"></div></div>
+    </section>
+    <div class="stream" id="stream" role="log" aria-live="polite" aria-label="Conversation"><div class="col" id="col"></div></div>
+    <div class="cw">
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="aip" rows="1" maxlength="1200" placeholder="Describe what you want to see" aria-label="Describe what you want to see"></textarea>
+        <div class="crow">
+          <button class="icon" id="plusBtn" type="button" aria-label="Upload a photo" data-tip="Upload a photo" data-up><svg class="i"><use href="#i-plus"/></svg></button>
+          <button class="pill" id="shapeBtn" type="button" aria-haspopup="menu" aria-label="Choose shape"><span id="shapeTx">Square</span></button>
+          <button class="pill" id="styleBtn" type="button" aria-haspopup="menu" aria-label="Choose style"><span id="styleTx">Auto</span></button>
+          <button class="icon" id="improveBtn" type="button" aria-label="Improve my prompt" data-tip="Improve my prompt" data-up><svg class="i"><use href="#i-wand"/></svg></button>
+          <button class="icon" id="micBtn" type="button" aria-label="Speak your idea" aria-pressed="false" data-tip="Speak your idea" data-up><svg class="i"><use href="#i-mic"/></svg></button>
+          <button class="send" id="sendBtn" type="submit" aria-label="Send" disabled><svg class="i" id="sendIc"><use href="#i-up"/></svg></button>
+        </div>
+      </form>
+      <p class="fine">Free servers can be slow at busy times. Add a key under Keys for faster images.</p>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden><input type="file" id="bgfile" accept="image/*" hidden>
+  </main>
+</div>
+<div class="veil" id="veil">Drop a photo to edit it</div>
+
+<div class="modal studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+  <div class="mbox sbox">
+    <div class="sbar">
+      <h2 id="studioTitle">Photo studio</h2><span class="sp"></span>
+      <button class="icon" id="stUndo" type="button" aria-label="Undo" data-tip="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="icon" id="stRedo" type="button" aria-label="Redo" data-tip="Redo (Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
+      <button class="icon" id="stFlip" type="button" aria-label="Flip horizontally" data-tip="Flip"><svg class="i"><use href="#i-flip"/></svg></button>
+      <button class="btn" id="stReset" type="button">Reset</button>
+      <button class="icon" id="stClose" type="button" aria-label="Close studio" data-tip="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sbody">
+      <div class="sstage" id="sstage"><canvas id="scv" aria-label="Photo preview. Drag to move, scroll or pinch to resize."></canvas>
+        <div class="sbusy" id="sbusy" role="status" hidden><span id="sbt">Working…</span><i><b id="sbi"></b></i></div></div>
+      <div class="spanel">
+        <section><h3>Shape</h3><div class="chips" id="shapeChips"></div></section>
+        <section><h3>Subject</h3>
+          <div class="chips"><button class="chip" id="stCut" type="button">Remove background</button><button class="chip" id="stDepth" type="button">Blur background (AI)</button></div>
+          <div id="subSliders" style="margin-top:6px"></div></section>
+        <section><h3>Look</h3><div id="lookSliders"></div></section>
+        <section><h3>Background</h3>
+          <div class="chips"><button class="chip" id="bgNone" type="button" aria-pressed="true">Transparent</button><button class="chip" id="bgUp" type="button">Use my own</button></div>
+          <div class="sw" id="sw"></div>
+          <div class="field"><label for="sceneIn">Or describe a new scene</label><input class="sinput" id="sceneIn" maxlength="200" placeholder="Sunny beach at sunset"></div>
+          <div class="mrow" style="margin-top:8px;justify-content:flex-start"><button class="btn" id="sceneGo" type="button">Generate scene</button></div></section>
+      </div>
+    </div>
+    <div class="sfoot">
+      <button class="btn" id="exPng" type="button"><svg class="i"><use href="#i-dl"/></svg><span class="mo-hide">Save&nbsp;</span>PNG</button>
+      <button class="btn" id="exJpg" type="button"><svg class="i"><use href="#i-dl"/></svg><span class="mo-hide">Save&nbsp;</span>JPG</button>
+      <button class="btn" id="exCopy" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy<span class="mo-hide">&nbsp;image</span></button>
+      <button class="btn cta" id="exApply" type="button">Apply to chat</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="shareM" role="dialog" aria-modal="true" aria-labelledby="shareT"><div class="mbox">
+  <h2 id="shareT">Share &amp; invite friends</h2><p class="sub">Friends who open your link start with your idea ready to go.</p>
+  <div class="sharep" id="sharePrev" hidden><img alt="" id="sharePrevImg"><p id="sharePrevTx"></p></div>
+  <div class="sgrid">
+    <button class="btn cta" id="shLink" type="button"><svg class="i"><use href="#i-link"/></svg><span>Copy invite link</span></button>
+    <button class="btn" id="shImg" type="button"><svg class="i"><use href="#i-copy"/></svg><span>Copy image</span></button>
+    <a class="btn" id="shWa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn" id="shTg" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a class="btn" id="shX" target="_blank" rel="noopener noreferrer">X</a><a class="btn" id="shMail" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-mail"/></svg>Email</a>
+  </div>
+  <div class="mrow"><button class="btn" data-close type="button">Done</button></div>
+</div></div>
+
+<div class="modal" id="keysM" role="dialog" aria-modal="true" aria-labelledby="keysT"><div class="mbox">
+  <h2 id="keysT">Keys (optional)</h2><p class="sub">Gleam works without any key. Add one for faster, higher-quality images. It stays in this browser and is only sent to that provider.</p>
+  <div class="plist" id="plist"></div>
+  <div class="field"><label>Start from</label><div class="chips" id="presetChips"></div></div>
+  <div class="field"><label for="kName">Name</label><input id="kName" maxlength="40" placeholder="My account" autocomplete="off"></div>
+  <div class="field" id="kBaseW"><label for="kBase">Web address of the API</label><input id="kBase" class="mono" type="url" placeholder="https://api.openai.com/v1" autocomplete="off"></div>
+  <div class="field"><label for="kModel">Model</label><input id="kModel" class="mono" placeholder="Model name" autocomplete="off"></div>
+  <div class="field"><label for="kKey">API key</label><input id="kKey" class="mono" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false"></div>
+  <details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--t2)">Advanced</summary>
+    <div class="field"><label for="kType">Provider type</label><select id="kType"><option value="oai">OpenAI-compatible images</option><option value="hf">Hugging Face Inference</option></select></div>
+    <div class="field"><label for="kSz">Image size format</label><select id="kSz"><option value="size">"1024x1024"</option><option value="wh">width and height</option><option value="none">Omit size</option></select></div>
+    <div class="field"><label for="kRf">response_format (usually empty)</label><input id="kRf" class="mono" autocomplete="off"></div></details>
+  <div class="mrow"><button class="btn" data-close type="button">Close</button><button class="btn cta" id="kSave" type="button">Test &amp; Save</button></div>
+  <hr style="border:0;border-top:1px solid var(--ln);margin:18px 0 6px">
+  <h2 style="font-size:17px">Photo search keys (optional)</h2><p class="sub" style="margin-bottom:0">Image search already works without keys. Free keys from these sites add more photos.</p>
+  <div class="field"><label for="skPexels">Pexels key</label><input id="skPexels" class="mono" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="skPixabay">Pixabay key</label><input id="skPixabay" class="mono" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="skUnsplash">Unsplash access key</label><input id="skUnsplash" class="mono" autocomplete="off" spellcheck="false"></div>
+  <div class="mrow"><button class="btn cta" id="skSave" type="button">Save photo keys</button></div>
+</div></div>
+
+<div class="modal" id="confirmM" role="alertdialog" aria-modal="true" aria-labelledby="confT"><div class="mbox"><h2 id="confT">Are you sure?</h2><p class="sub" id="confP"></p><div class="mrow"><button class="btn" id="confNo" type="button">Cancel</button><button class="btn cta" id="confYes" type="button">Delete</button></div></div></div>
+<div class="modal" id="installM" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="mbox"><h2 id="instT">Install Gleam</h2><p class="sub">Add Gleam to your home screen to open it like any other app.</p>
+  <ol class="steps"><li>Tap the Share button <svg class="i"><use href="#i-share"/></svg> in your browser.</li><li>Choose “Add to Home Screen”.</li></ol><p class="sub">On a computer, look for an install icon in the address bar or choose Install from the browser menu.</p><div class="mrow"><button class="btn cta" data-close type="button">Got it</button></div></div></div>
+<div class="modal" id="memM" role="dialog" aria-modal="true" aria-labelledby="memT"><div class="mbox">
+  <div class="memh"><span class="wa" aria-hidden="true"><svg class="i"><use href="#i-wa"/></svg></span><h2 id="memT">Become a founding member</h2></div>
+  <p class="sub"><b id="memPrice"></b> for <span id="memMonths"></span> months. Only for the first <span id="memSeats"></span> members.</p>
+  <ul class="ben" id="memBen"></ul>
+  <form id="memForm" novalidate>
+    <div class="field"><label for="memName">Your name</label><input id="memName" maxlength="60" autocomplete="name" placeholder="Your name"></div>
+    <div class="field"><label for="memMail">Email (optional)</label><input id="memMail" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="memNote">Anything you would like to add (optional)</label><input id="memNote" maxlength="200" placeholder="Hello!"></div>
+    <p class="err-t" id="memErr" role="alert" hidden></p>
+    <div class="mrow" style="justify-content:stretch"><button class="btn wabtn" id="memGo" type="submit"><svg class="i"><use href="#i-wa"/></svg>Pay on WhatsApp</button></div>
+  </form>
+  <div id="memDone" hidden><p class="sub">WhatsApp should open with your message ready. If it did not, use these:</p><div class="sgrid"><a class="btn wabtn" id="memLink" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-wa"/></svg>Open WhatsApp</a><button class="btn" id="memCopy" type="button">Copy message</button></div></div>
+  <p class="note">You arrange payment directly with the owner on WhatsApp. Nothing is charged inside this app.</p>
+  <div class="mrow"><button class="btn" data-close type="button">Close</button></div>
+</div></div>
+<div class="modal" id="palM" role="dialog" aria-modal="true" aria-labelledby="palT"><div class="mbox"><h2 id="palT">Colour palette</h2><p class="sub">Tap a colour to copy it.</p><div class="pal" id="palRow"></div>
+  <div class="mrow"><button class="btn" id="palAll" type="button">Copy all</button><button class="btn cta" id="palFrame" type="button">Palette frame in studio</button><button class="btn" data-close type="button">Close</button></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
+<div class="ipop" id="ipop" role="dialog" aria-labelledby="ipT" hidden>
+  <img src="icon-192.png" width="52" height="52" alt="">
+  <div class="ipt"><b id="ipT">Install Gleam</b><span id="ipD">Add it to your home screen for one-tap access and faster loading.</span></div>
+  <div class="ipb"><button class="btn cta" id="ipYes" type="button">Install</button><button class="btn" id="ipNo" type="button">Not now</button></div>
+  <button class="icon ipx" id="ipX" type="button" aria-label="Close install message"><svg class="i"><use href="#i-x"/></svg></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Gleam needs JavaScript. It generates images and edits photos in your browser.</p></noscript>
+
+<script type="module">
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const POLL=window.__POLL||2500,WAIT=window.__WAIT===undefined?7000:window.__WAIT;
+const RATIOS={"1:1":["Square","Square 1:1",1,1],"4:5":["Portrait","Portrait 4:5",4,5],"9:16":["Story","Story 9:16",9,16],"16:9":["Wide","Wide 16:9",16,9]};
+const STYLES={auto:["Auto",""],photo:["Photo","photorealistic, natural lighting, sharp focus, high detail"],"3d":["3D","3D render, soft studio lighting, smooth materials, high detail"],illustration:["Illustration","digital illustration, clean line art, vibrant colors, detailed"],minimal:["Minimal","minimal composition, clean background, soft shadows"]};
+function dims(r,max,m){const a=RATIOS[r]||RATIOS["1:1"],k=max/Math.max(a[2],a[3]);return[Math.max(m,Math.round(a[2]*k/m)*m),Math.max(m,Math.round(a[3]*k/m)*m)]}
+const dimOf=i=>[i.naturalWidth||i.width,i.naturalHeight||i.height];
+function loadImage(b){return new Promise((res,rej)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("That image could not be read."))};i.src=u})}
+const canvasBlob=(c,t,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Could not create the image.")),t||"image/png",q));
+async function toPng(b){if(b.type==="image/png")return b;const i=await loadImage(b),c=document.createElement("canvas");[c.width,c.height]=dimOf(i);c.getContext("2d").drawImage(i,0,0);return canvasBlob(c,"image/png")}
+function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function b64Blob(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:b.startsWith("/9j/")?"image/jpeg":b.startsWith("iVBOR")?"image/png":"image/webp"})}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function quickArt(p,ratio){const d=dims(ratio,768,16),c=document.createElement("canvas");c.width=d[0];c.height=d[1];const x=c.getContext("2d"),h=hash(p||"gleam"),b=h%360,pal=[0,1,2,3,4].map(i=>"hsl("+((b+i*47+((h>>i)&15)*3)%360)+","+(68+((h>>(i+3))&15))+"%,"+(44+((h>>(i+5))&11))+"%)");
+  x.fillStyle=pal[4];x.fillRect(0,0,c.width,c.height);[[.2,.2],[.8,.15],[.7,.85],[.15,.8]].forEach((q,i)=>{const g=x.createRadialGradient(q[0]*c.width,q[1]*c.height,0,q[0]*c.width,q[1]*c.height,Math.max(c.width,c.height)*.7);g.addColorStop(0,pal[i]);g.addColorStop(1,pal[i].replace("hsl(","hsla(").replace(")",",0)"));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)});return canvasBlob(c)}
+
+/* ---------------- toast & errors ---------------- */
+let toastT=0,lastErr=0;
+function toast(m,action){const t=$("#toast");t.innerHTML="";const s=document.createElement("span");s.textContent=m;t.appendChild(s);
+  if(action){const b=document.createElement("button");b.type="button";b.textContent=action.label;b.onclick=()=>{t.classList.remove("on");action.fn()};t.appendChild(b)}
+  t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),Math.min(9000,3200+m.length*45))}
+addEventListener("error",e=>{if(e.target&&e.target!==window)return;console.warn(e.error||e.message);if(Date.now()-lastErr>4000){lastErr=Date.now();toast("Something went wrong, but your work is safe.")}});
+addEventListener("unhandledrejection",e=>{e.preventDefault();const r=e.reason;if(r&&r.name==="AbortError")return;console.warn(r);if(Date.now()-lastErr>4000){lastErr=Date.now();toast("A network service didn’t respond. Please try again.")}});
+
+/* ---------------- preferences ---------------- */
+const Prefs={d:{theme:null,aspectRatio:"1:1",stylePreset:"auto",model:"free",byokConfig:[]},
+  load(){try{return Object.assign({},this.d,JSON.parse(localStorage.getItem("gleam_prefs")||"{}"))}catch(e){return Object.assign({},this.d)}},
+  save(p){try{localStorage.setItem("gleam_prefs",JSON.stringify(p))}catch(e){}}};
+
+/* ---------------- Module 1: IndexedDBStore ---------------- */
+class IndexedDBStore{
+  constructor(){this.db=null;this.mem={sessions:new Map(),assets:new Map()}}
+  open(){return new Promise(res=>{try{if(!window.indexedDB)return res(this);const r=indexedDB.open("GleamStudioDB",1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("sessions"))d.createObjectStore("sessions",{keyPath:"id"});if(!d.objectStoreNames.contains("assets"))d.createObjectStore("assets",{keyPath:"id"})};
+    r.onsuccess=()=>{this.db=r.result;res(this)};r.onerror=r.onblocked=()=>res(this)}catch(e){res(this)}})}
+  put(store,v){return new Promise(res=>{const m=()=>{this.mem[store].set(v.id,v);res()};if(!this.db)return m();try{const t=this.db.transaction(store,"readwrite");t.objectStore(store).put(v);t.oncomplete=()=>res();t.onerror=t.onabort=m}catch(e){m()}})}
+  get(store,id){return new Promise(res=>{const m=this.mem[store].get(id);if(m)return res(m);if(!this.db)return res(undefined);try{const q=this.db.transaction(store).objectStore(store).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>res()}catch(e){res()}})}
+  all(store){return new Promise(res=>{const base=[...this.mem[store].values()];if(!this.db)return res(base);try{const q=this.db.transaction(store).objectStore(store).getAll();q.onsuccess=()=>res((q.result||[]).concat(base));q.onerror=()=>res(base)}catch(e){res(base)}})}
+  del(store,id){this.mem[store].delete(id);return new Promise(res=>{if(!this.db)return res();try{const t=this.db.transaction(store,"readwrite");t.objectStore(store).delete(id);t.oncomplete=()=>res();t.onerror=t.onabort=()=>res()}catch(e){res()}})}
+}
+
+/* ---------------- Module 2: AIGenerationEngine ---------------- */
+class AIGenerationEngine{
+  constructor(app){this.app=app;this.lastPoll=0;this.HORDE="https://aihorde.net/api/v2"}
+  static enhance(p,style){const s=(STYLES[style]||STYLES.auto)[1];return s?p.replace(/[\s.,]+$/,"")+", "+s:p}
+  tfetch(url,opt,ms,ext){opt=opt||{};const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||20000),on=()=>c.abort();
+    if(ext){if(ext.aborted)c.abort();else ext.addEventListener("abort",on,{once:true})}
+    return fetch(url,Object.assign({},opt,{signal:c.signal})).catch(e=>{if(ext&&ext.aborted)throw new DOMException("Stopped","AbortError");throw new Error(e&&e.name==="AbortError"?"took too long to respond":"could not connect (offline or blocked)")}).finally(()=>{clearTimeout(t);if(ext)ext.removeEventListener("abort",on)})}
+  async apiErr(r,who){let m="";try{const j=await r.clone().json();m=(j.error&&(j.error.message||j.error))||j.message||j.detail||""}catch(e){}if(typeof m!=="string")m=JSON.stringify(m);
+    if(r.status===401||r.status===403)return new Error(who+" rejected the key"+(m?": "+m.slice(0,140):"")+".");if(r.status===429)return new Error(who+" rate limit reached. Wait a minute and try again.");return new Error(who+" error "+r.status+(m?": "+m.slice(0,160):"")+".")}
+  async pollinations(p,o){const d=dims(o.ratio,768,8),u="https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width="+d[0]+"&height="+d[1]+"&seed="+Math.floor(Math.random()*1e7)+"&nologo=true&model="+o.pm+"&referrer=gleam";
+    const r=await this.tfetch(u,{},25000,o.signal);if(r.status===429)throw new Error("rate limited");if(!r.ok)throw new Error("HTTP "+r.status);
+    if(!(r.headers.get("content-type")||"").startsWith("image/"))throw new Error("no image returned");return r.blob()}
+  async horde(p,o){const d=dims(o.ratio,512,64),H={"Content-Type":"application/json",apikey:"0000000000","Client-Agent":"gleam:3:web"};
+    const r=await this.tfetch(this.HORDE+"/generate/async",{method:"POST",headers:H,body:JSON.stringify({prompt:p,params:{width:d[0],height:d[1],steps:20,n:1,cfg_scale:7,sampler_name:"k_euler_a"},nsfw:false,censor_nsfw:true,r2:false,slow_workers:true})},20000,o.signal);
+    let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.id)throw new Error(j.message||"HTTP "+r.status);
+    const stop=()=>this.tfetch(this.HORDE+"/generate/status/"+j.id,{method:"DELETE"},8000).catch(()=>{}),t0=Date.now();
+    while(Date.now()-t0<150000){await sleep(POLL);if(o.signal.aborted||o.job.done){stop();throw new Error("stopped")}
+      let c;try{c=await(await this.tfetch(this.HORDE+"/generate/check/"+j.id,{},15000,o.signal)).json()}catch(e){if(e.name==="AbortError"){stop();throw e}continue}
+      if(c.faulted)throw new Error("the job failed");if(!o.job.done)o.status(c.queue_position>0?"In line · position "+c.queue_position:"Painting…"+(c.wait_time?" about "+c.wait_time+"s":""));
+      if(c.done){const s=await(await this.tfetch(this.HORDE+"/generate/status/"+j.id,{},20000,o.signal)).json(),g=s.generations&&s.generations[0];
+        if(!g||!g.img)throw new Error("no image came back");if(g.censored)throw new Error("blocked by the safety filter");
+        if(/^https?:/.test(g.img)){const x=await this.tfetch(g.img,{},30000,o.signal);return x.blob()}return b64Blob(g.img)}}
+    stop();throw new Error("the queue is too long right now")}
+  async freeChain(p,o){const job={done:false},errs=[],use=Date.now()-this.lastPoll>16000;let settled=false;o.job=job;
+    const A=use?(async()=>{this.lastPoll=Date.now();o.status("Painting…");try{return await this.pollinations(p,o)}catch(e){if(e.name!=="AbortError")errs.push("fast server: "+e.message);throw e}finally{settled=true}})():null;
+    const B=(async()=>{if(use){for(let i=0;i<WAIT/100&&!settled&&!o.signal.aborted&&!job.done;i++)await sleep(100)}if(o.signal.aborted||job.done)throw new Error("skipped");if(!use)o.status("Joining the community GPUs…");
+      try{return await this.horde(p,o)}catch(e){if(e.message!=="stopped"&&e.name!=="AbortError")errs.push("community GPUs: "+e.message);throw e}})();
+    try{const b=await new Promise((res,rej)=>{let n=[A,B].filter(Boolean).length;[A,B].filter(Boolean).forEach(q=>q.then(res,()=>{if(--n===0)rej()}))});job.done=true;return b}
+    catch(e){job.done=true;if(o.signal.aborted)throw new DOMException("Stopped","AbortError");throw new Error("The free servers are busy right now ("+errs.join("; ")+").")}}
+  static loadPuter(){return AIGenerationEngine._pu||(AIGenerationEngine._pu=new Promise((res,rej)=>{if(window.puter)return res(window.puter);const s=document.createElement("script");s.src="https://js.puter.com/v2/";s.async=true;
+    s.onload=()=>window.puter?res(window.puter):rej(new Error("Puter did not start"));s.onerror=()=>{AIGenerationEngine._pu=null;rej(new Error("Puter could not be loaded"))};document.head.appendChild(s)}))}
+  async puterImage(p){const pu=await AIGenerationEngine.loadPuter(),img=await Promise.race([pu.ai.txt2img(p),sleep(60000).then(()=>{throw new Error("Puter took too long")})]);
+    try{return await(await fetch(img.src)).blob()}catch(e){const c=document.createElement("canvas");[c.width,c.height]=dimOf(img);c.getContext("2d").drawImage(img,0,0);return canvasBlob(c)}}
+  async hf(p,o,pr){const d=dims(o.ratio,1024,64),r=await this.tfetch("https://router.huggingface.co/hf-inference/models/"+pr.model,{method:"POST",headers:{Authorization:"Bearer "+pr.key,"Content-Type":"application/json",Accept:"image/png"},body:JSON.stringify({inputs:p,parameters:{width:d[0],height:d[1]}})},90000,o.signal);
+    if(!r.ok)throw await this.apiErr(r,"Hugging Face");const b=await r.blob();if(!/^image\//.test(b.type))throw new Error("Hugging Face did not return an image.");return b}
+  async oai(p,o,pr){const body={model:pr.model,prompt:p,n:1};
+    if(pr.sz==="wh"){const d=dims(o.ratio,1024,64);body.width=d[0];body.height=d[1]}else if(pr.sz==="size")body.size={"1:1":"1024x1024","4:5":"1024x1536","9:16":"1024x1536","16:9":"1536x1024"}[o.ratio]||"1024x1024";if(pr.rf)body.response_format=pr.rf;
+    const r=await this.tfetch(pr.base.replace(/\/+$/,"")+"/images/generations",{method:"POST",headers:{Authorization:"Bearer "+pr.key,"Content-Type":"application/json"},body:JSON.stringify(body)},120000,o.signal);
+    if(!r.ok)throw await this.apiErr(r,pr.name||"The provider");let j;try{j=await r.json()}catch(e){throw new Error((pr.name||"The provider")+" sent an unreadable reply.")}
+    const d=j&&j.data&&j.data[0];if(!d)throw new Error((pr.name||"The provider")+" returned no image.");if(d.b64_json)return b64Blob(d.b64_json);
+    if(d.url){const x=await this.tfetch(d.url,{},60000,o.signal);if(!x.ok)throw new Error("Could not download the image from "+(pr.name||"the provider")+".");return x.blob()}throw new Error((pr.name||"The provider")+" returned an unknown format.")}
+  async generate({prompt,ratio,style,model,signal,onStatus}){const p=AIGenerationEngine.enhance(prompt,style),o={ratio,signal,status:onStatus||(()=>{})};
+    if(model&&model.startsWith("byok:")){const pr=this.app.prefs.byokConfig.find(x=>"byok:"+x.id===model);if(pr){o.status("Asking "+pr.name+"…");return pr.type==="hf"?this.hf(p,o,pr):this.oai(p,o,pr)}}
+    if(model==="puter"){o.status("Asking Puter AI…");return this.puterImage(p)}
+    o.pm={realism:"flux-realism",anime:"flux-anime"}[model]||"flux";
+    try{return await this.freeChain(p,o)}catch(e){if(signal.aborted)throw e;
+      try{o.status("Trying Puter AI…");return await this.puterImage(p)}catch(e2){throw new Error(e.message+" Puter AI couldn’t help either ("+e2.message+").")}}}
+  async chat(q,onChunk,signal){const sys="You are Gleam, a warm, brief creative helper inside a free AI image studio. ";
+    try{const r=await this.tfetch("https://text.pollinations.ai/"+encodeURIComponent(sys+q),{},20000,signal);if(!r.ok)throw new Error("HTTP "+r.status);let out="";const rd=r.body&&r.body.getReader&&r.body.getReader();
+      if(rd){const dec=new TextDecoder();for(;;){const x=await rd.read();if(x.done)break;out+=dec.decode(x.value,{stream:true});onChunk(out)}}else{out=await r.text();onChunk(out)}if(!out.trim())throw new Error("empty");return out}
+    catch(e){if(e.name==="AbortError")throw e;const pu=await AIGenerationEngine.loadPuter(),res=await pu.ai.chat(q),c=res&&res.message&&res.message.content,t=typeof res==="string"?res:typeof c==="string"?c:Array.isArray(c)?c.map(x=>x.text||"").join(""):String(res);onChunk(t);return t}}
+  async improve(p,signal){let t="";await this.chat("Rewrite this as one vivid image-generation prompt under 40 words. Reply with the prompt only, no quotes: "+p,x=>{t=x},signal);t=t.trim().replace(/^["“]|["”]$/g,"");if(!t)throw new Error("empty");return t.slice(0,600)}
+  async check(pr){try{if(pr.type==="hf"){const r=await this.tfetch("https://huggingface.co/api/whoami-v2",{headers:{Authorization:"Bearer "+pr.key}},10000);if(r.status===401||r.status===403)throw new Error("REJ");return true}
+      const r=await this.tfetch(pr.base.replace(/\/+$/,"")+"/models",{headers:{Authorization:"Bearer "+pr.key}},10000);if(r.status===401||r.status===403)throw new Error("REJ");return true}
+    catch(e){if(e.message==="REJ")throw new Error((pr.name||"The provider")+" does not accept that key (HTTP 401/403). Check it and try again.");return false}}
+}
+
+/* ---------------- Module 3: PhotoStudioCanvas ---------------- */
+const FILLS=[["#ffffff"],["#111018"],["#ffb36b","#ff5f9e"],["#6a6bff","#2dd4bf"],["#2b2540","#8b7cff"],["#fde68a","#f472b6"],["#0f172a","#38bdf8"],["#fb7185","#fdba74"],["#134e4a","#a3e635"],["#4c1d95","#f0abfc"],["#e5e7eb","#9ca3af"],["#f97316","#7c2d12"]];
+const SLIDERS=[["size","Size",25,250,100,"%","#subSliders"],["shadow","Shadow",0,100,40,"%","#subSliders"],["b","Brightness",50,150,100,"%","#lookSliders"],["c","Contrast",50,150,100,"%","#lookSliders"],["s","Saturation",0,200,100,"%","#lookSliders"],["bb","Background blur",0,30,0,"px","#lookSliders"]];
+class PhotoStudioCanvas{
+  constructor(app){this.app=app;this.el=$("#studio");this.cv=$("#scv");this.ctx=this.cv.getContext("2d");this.oc=document.createElement("canvas");this.ox=this.oc.getContext("2d");this.fc=document.createElement("canvas");this.fx=this.fc.getContext("2d");
+    this.W=1024;this.H=1024;this.isOpen=false;this.dirty=false;this.busy=false;this.stack=[];this.ptr=-1;this.ptrs=new Map();this.st=this.defaults();this.loop=this.loop.bind(this);this.build()}
+  defaults(){return{src:null,fg:null,cut:false,bg:null,bgKind:"transparent",fill:null,sub:{x:0,y:0,s:1,flip:false},shape:"orig",shadow:40,look:{b:100,c:100,s:100,bb:0}}}
+  build(){SLIDERS.forEach(s=>{const d=document.createElement("div");d.className="sl";d.innerHTML='<div class="lab"><label for="sl_'+s[0]+'">'+s[1]+'</label><output id="o_'+s[0]+'">'+s[4]+s[5]+'</output></div><input type="range" id="sl_'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" value="'+s[4]+'" aria-label="'+s[1]+'">';$(s[6]).appendChild(d);
+      const inp=d.querySelector("input");inp.addEventListener("input",()=>{this.apply(s[0],+inp.value);d.querySelector("output").textContent=inp.value+s[5];this.dirty=true});inp.addEventListener("change",()=>this.commit());
+      inp.addEventListener("dblclick",()=>{inp.value=s[4];inp.dispatchEvent(new Event("input"));this.commit()})});
+    [["orig","Original"],...Object.keys(RATIOS).map(k=>[k,RATIOS[k][1]])].forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.dataset.shape=k;b.setAttribute("aria-pressed","false");b.onclick=()=>{this.st.shape=k;this.calcSize();this.fit();this.syncUI();this.dirty=true;this.commit()};$("#shapeChips").appendChild(b)});
+    FILLS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Background color "+(i+1));b.dataset.i=i;b.setAttribute("aria-pressed","false");b.style.background=c.length>1?"linear-gradient(135deg,"+c[0]+","+c[1]+")":c[0];b.onclick=()=>{this.st.bgKind="fill";this.st.fill=c;this.syncUI();this.dirty=true;this.commit()};$("#sw").appendChild(b)});
+    $("#bgNone").onclick=()=>{this.st.bgKind="transparent";this.syncUI();this.dirty=true;this.commit()};$("#bgUp").onclick=()=>$("#bgfile").click();
+    $("#bgfile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f||!/^image\//.test(f.type))return;try{const i=await loadImage(f);this.st.bg=i;this.st.bgKind="img";this.syncUI();this.dirty=true;this.commit()}catch(x){toast(x.message)}});
+    $("#sceneGo").onclick=()=>this.aiScene();$("#stCut").onclick=()=>this.removeBg();$("#stDepth").onclick=()=>this.portraitBlur();
+    $("#stUndo").onclick=()=>this.undo();$("#stRedo").onclick=()=>this.redo();$("#stClose").onclick=()=>this.close();
+    $("#stFlip").onclick=()=>{if(!this.st.src)return;this.st.sub.flip=!this.st.sub.flip;this.dirty=true;this.commit()};
+    $("#stReset").onclick=()=>{if(!this.stack.length)return;this.restore(this.stack[0]);this.commit()};
+    $("#exPng").onclick=()=>this.exportTo("png");$("#exJpg").onclick=()=>this.exportTo("jpg");$("#exCopy").onclick=()=>this.exportTo("copy");$("#exApply").onclick=()=>this.exportTo("apply");
+    const cv=this.cv;cv.addEventListener("pointerdown",e=>{if(!this.st.src)return;this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});this.moved=false;try{cv.setPointerCapture(e.pointerId)}catch(x){}if(this.ptrs.size===2){const p=[...this.ptrs.values()];this.pd=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);this.ps=this.st.sub.s}});
+    cv.addEventListener("pointermove",e=>{const p=this.ptrs.get(e.pointerId);if(!p)return;if(this.ptrs.size===1){const r=cv.getBoundingClientRect();this.st.sub.x+=(e.clientX-p.x)/r.width;this.st.sub.y+=(e.clientY-p.y)/r.height;this.moved=true}
+      p.x=e.clientX;p.y=e.clientY;if(this.ptrs.size===2){const q=[...this.ptrs.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);if(this.pd>0){this.st.sub.s=Math.min(2.5,Math.max(.25,this.ps*d/this.pd));this.moved=true;this.syncUI()}}this.dirty=true});
+    const up=e=>{if(!this.ptrs.has(e.pointerId))return;this.ptrs.delete(e.pointerId);if(!this.ptrs.size&&this.moved){this.moved=false;this.commit()}};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+    cv.addEventListener("wheel",e=>{if(!this.st.src)return;e.preventDefault();this.st.sub.s=Math.min(2.5,Math.max(.25,this.st.sub.s*(e.deltaY<0?1.05:.95)));this.syncUI();this.dirty=true;clearTimeout(this.wt);this.wt=setTimeout(()=>this.commit(),350)},{passive:false});
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(this.isOpen)this.fit()}).observe($("#sstage"));addEventListener("resize",()=>{if(this.isOpen)this.fit()})}
+  apply(k,v){const s=this.st;if(k==="size")s.sub.s=v/100;else if(k==="shadow")s.shadow=v;else s.look[k]=v}
+  getv(k){const s=this.st;return k==="size"?Math.round(s.sub.s*100):k==="shadow"?s.shadow:s.look[k]}
+  syncUI(){SLIDERS.forEach(s=>{const v=this.getv(s[0]);$("#sl_"+s[0]).value=v;$("#o_"+s[0]).textContent=v+s[5]});
+    $$("#shapeChips .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.shape===this.st.shape)));
+    $("#bgNone").setAttribute("aria-pressed",String(this.st.bgKind==="transparent"));$$("#sw button").forEach(b=>b.setAttribute("aria-pressed",String(this.st.bgKind==="fill"&&this.st.fill===FILLS[b.dataset.i])));
+    $("#stUndo").disabled=this.ptr<=0;$("#stRedo").disabled=this.ptr>=this.stack.length-1;$("#stUndo").style.opacity=this.ptr<=0?.4:1;$("#stRedo").style.opacity=this.ptr>=this.stack.length-1?.4:1}
+  snap(){const s=this.st;return Object.assign({},s,{sub:Object.assign({},s.sub),look:Object.assign({},s.look)})}
+  commit(){if(this.ptr<this.stack.length-1)this.stack.length=this.ptr+1;this.stack.push(this.snap());if(this.stack.length>20)this.stack.shift();this.ptr=this.stack.length-1;this.syncUI()}
+  restore(s){this.st=Object.assign({},s,{sub:Object.assign({},s.sub),look:Object.assign({},s.look)});this.calcSize();this.fit();this.syncUI();this.dirty=true}
+  undo(){if(this.ptr>0){this.ptr--;this.restore(this.stack[this.ptr])}}redo(){if(this.ptr<this.stack.length-1){this.ptr++;this.restore(this.stack[this.ptr])}}
+  calcSize(){const s=this.st;if(s.shape==="orig"&&s.src){const d=dimOf(s.src),k=1280/Math.max(d[0],d[1]);this.W=Math.max(16,Math.round(d[0]*k/2)*2);this.H=Math.max(16,Math.round(d[1]*k/2)*2)}else{const d=dims(s.shape==="orig"?"1:1":s.shape,1280,16);this.W=d[0];this.H=d[1]}
+    [this.oc,this.fc].forEach(c=>{if(c.width!==this.W||c.height!==this.H){c.width=this.W;c.height=this.H}})}
+  fit(){const st=$("#sstage"),aw=Math.max(80,st.clientWidth-24),ah=Math.max(80,st.clientHeight-24),k=Math.min(aw/this.W,ah/this.H),cw=Math.max(1,Math.floor(this.W*k)),ch=Math.max(1,Math.floor(this.H*k)),dpr=window.devicePixelRatio||1;
+    this.cv.style.width=cw+"px";this.cv.style.height=ch+"px";this.cv.width=Math.round(cw*dpr);this.cv.height=Math.round(ch*dpr);this.dirty=true}
+  render(){const s=this.st,x=this.ox,W=this.W,H=this.H;x.clearRect(0,0,W,H);
+    if(s.bgKind!=="transparent"){x.save();if(s.look.bb>0)x.filter="blur("+s.look.bb+"px)";const z=1+s.look.bb*.004;
+      if(s.bgKind==="img"&&s.bg){const d=dimOf(s.bg),k=Math.max(W/d[0],H/d[1])*z;x.drawImage(s.bg,(W-d[0]*k)/2,(H-d[1]*k)/2,d[0]*k,d[1]*k)}
+      else if(s.fill){if(s.fill.length===1)x.fillStyle=s.fill[0];else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,s.fill[0]);g.addColorStop(1,s.fill[1]);x.fillStyle=g}x.fillRect(-20,-20,W+40,H+40)}x.restore()}
+    if(s.fg){const d=dimOf(s.fg),k=Math.min(W/d[0],H/d[1])*(s.cut?.9:1)*s.sub.s,w=d[0]*k,h=d[1]*k;x.save();if(s.cut&&s.shadow>0){x.shadowColor="rgba(0,0,0,"+s.shadow/100*.7+")";x.shadowBlur=40*s.shadow/100+6;x.shadowOffsetY=18*s.shadow/100}
+      x.translate(W/2+s.sub.x*W,H/2+s.sub.y*H);if(s.sub.flip)x.scale(-1,1);x.drawImage(s.fg,-w/2,-h/2,w,h);x.restore()}
+    const f=this.fx;f.clearRect(0,0,W,H);f.save();f.filter="brightness("+s.look.b+"%) contrast("+s.look.c+"%) saturate("+s.look.s+"%)";f.drawImage(this.oc,0,0);f.restore()}
+  paint(){const c=this.ctx;c.clearRect(0,0,this.cv.width,this.cv.height);c.imageSmoothingQuality="high";c.drawImage(this.fc,0,0,this.cv.width,this.cv.height)}
+  loop(){if(!this.isOpen)return;if(this.dirty&&this.st.src){this.dirty=false;this.render();this.paint()}requestAnimationFrame(this.loop)}
+  async open(blob,o){o=o||{};this.st=this.defaults();this.stack=[];this.ptr=-1;this.prompt=o.prompt||"";this.ratio=o.ratio||"1:1";$("#sceneIn").value="";this.setBusy(false);this.app.openModal(this.el,$("#stClose"));this.isOpen=true;
+    try{const i=await loadImage(blob);let src=i;const d=dimOf(i),m=Math.max(d[0],d[1]);if(m>2048){const k=2048/m,c=document.createElement("canvas");c.width=Math.round(d[0]*k);c.height=Math.round(d[1]*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);src=c}
+      this.st.src=src;this.st.fg=src}catch(e){toast("That image could not be opened.");this.close();return}
+    this.calcSize();this.fit();this.commit();this.syncUI();this.dirty=true;requestAnimationFrame(this.loop)}
+  close(){if(!this.isOpen)return;this.isOpen=false;this.app.closeModal(this.el)}
+  setBusy(t,p){this.busy=!!t;$("#sbusy").hidden=!t;if(t){$("#sbt").textContent=t;$("#sbi").style.width=Math.round((p||.06)*100)+"%"}}
+  async removeBg(){if(this.busy||!this.st.src)return;this.setBusy("Preparing AI tool…",.05);
+    try{const c=document.createElement("canvas");[c.width,c.height]=dimOf(this.st.src);c.getContext("2d").drawImage(this.st.src,0,0);const src=await canvasBlob(c);let out;
+      try{out=await this.imgly(src)}catch(e1){console.warn("imgly failed",e1);this.setBusy("Trying another AI tool…",.1);out=await this.rmbg(src,c)}
+      this.st.fg=await loadImage(out);this.st.cut=true;this.dirty=true;this.commit();toast("Background removed.")}
+    catch(e){console.warn(e);toast("Couldn’t remove the background. It needs an internet connection the first time. Please try again.")}this.setBusy(false)}
+  async imgly(blob){this._im=this._im||import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm").catch(e=>{this._im=null;throw e});const m=await this._im,rm=m.removeBackground||(m.default&&m.default.removeBackground)||m.default;
+    const run=dev=>rm(blob,{device:dev,progress:(k,c,t)=>{if(t)this.setBusy("Preparing AI tool… "+Math.round(c/t*100)+"%",c/t)}});try{return await run("gpu")}catch(e){return await run("cpu")}}
+  async rmbg(blob,srcCanvas){const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm");T.env.allowLocalModels=false;const cb=p=>{if(p&&p.status==="progress"&&typeof p.progress==="number")this.setBusy("Preparing AI tool… "+Math.round(p.progress)+"%",p.progress/100)},u=URL.createObjectURL(blob);
+    try{const model=await T.AutoModel.from_pretrained("briaai/RMBG-1.4",{config:{model_type:"custom"},progress_callback:cb});
+      const proc=await T.AutoProcessor.from_pretrained("briaai/RMBG-1.4",{config:{do_normalize:true,do_pad:false,do_rescale:true,do_resize:true,image_mean:[.5,.5,.5],feature_extractor_type:"ImageFeatureExtractor",image_std:[1,1,1],resample:2,rescale_factor:.00392156862745098,size:{width:1024,height:1024}}});
+      const im=await T.RawImage.fromURL(u),px=await proc(im),out=await model({input:px.pixel_values}),mask=await T.RawImage.fromTensor(out.output[0].mul(255).to("uint8")).resize(im.width,im.height);
+      const c=document.createElement("canvas");c.width=im.width;c.height=im.height;const x=c.getContext("2d");x.drawImage(srcCanvas,0,0,c.width,c.height);const id=x.getImageData(0,0,c.width,c.height);for(let i=0;i<mask.data.length;i++)id.data[i*4+3]=mask.data[i];x.putImageData(id,0,0);return canvasBlob(c)}
+    finally{URL.revokeObjectURL(u)}}
+  depthComposite(dep,strength){const src=this.st.src,d=dimOf(src),w=d[0],h=d[1],ch=dep.channels||1,dw=dep.width,dh=dep.height,m=document.createElement("canvas");m.width=dw;m.height=dh;const mx=m.getContext("2d"),id=mx.createImageData(dw,dh),vals=[];
+    for(let y=Math.floor(dh*.4);y<dh*.6;y+=2)for(let x=Math.floor(dw*.4);x<dw*.6;x+=2)vals.push(dep.data[(y*dw+x)*ch]);vals.sort((a,b)=>a-b);const f=vals.length?vals[vals.length>>1]:128;
+    for(let i=0;i<dw*dh;i++){const q=Math.abs(dep.data[i*ch]-f)/255;id.data[i*4+3]=Math.round(Math.max(0,Math.min(1,(q-.08)/.28))*255)}mx.putImageData(id,0,0);
+    const bl=document.createElement("canvas");bl.width=w;bl.height=h;const bx=bl.getContext("2d");bx.filter="blur("+Math.max(2,Math.round(Math.max(w,h)*.012*(strength||1)))+"px)";bx.drawImage(src,0,0,w,h);bx.filter="none";bx.globalCompositeOperation="destination-in";bx.imageSmoothingQuality="high";bx.drawImage(m,0,0,w,h);
+    const out=document.createElement("canvas");out.width=w;out.height=h;const o=out.getContext("2d");o.drawImage(src,0,0,w,h);o.drawImage(bl,0,0);return out}
+  async portraitBlur(){if(this.busy||!this.st.src)return;if(this.st.cut){toast("Use Blur background before removing the background. Tap Reset to start over.");return}this.setBusy("Preparing AI tool…",.05);
+    try{if(!this._dp){this._dp=import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm").then(async T=>{const cb=p=>{if(p&&p.status==="progress"&&typeof p.progress==="number")this.setBusy("Preparing AI tool… "+Math.round(p.progress)+"%",p.progress/100)};T.env.allowLocalModels=false;
+        try{return await T.pipeline("depth-estimation","Xenova/depth-anything-small-hf",{progress_callback:cb})}catch(e){return await T.pipeline("depth-estimation","onnx-community/depth-anything-v2-small",{progress_callback:cb})}}).catch(e=>{this._dp=null;throw e})}
+      const pipe=await this._dp;this.setBusy("Reading the scene…",.85);const sc=this.st.src,d=dimOf(sc),k=Math.min(1,768/Math.max(d[0],d[1])),c=document.createElement("canvas");c.width=Math.round(d[0]*k);c.height=Math.round(d[1]*k);c.getContext("2d").drawImage(sc,0,0,c.width,c.height);
+      const u=URL.createObjectURL(await canvasBlob(c,"image/jpeg",.9));let out;try{out=await pipe(u)}finally{URL.revokeObjectURL(u)}const dep=out&&out.depth;if(!dep||!dep.data)throw new Error("no depth");
+      const res=this.depthComposite(dep,1);this.st.src=res;this.st.fg=res;this.dirty=true;this.commit();toast("Background blurred.")}
+    catch(e){console.warn(e);toast("Couldn’t run the AI blur. It needs an internet connection the first time. Please try again.")}this.setBusy(false)}
+  async aiScene(){if(this.busy||!this.st.src)return;const p=$("#sceneIn").value.trim();if(p.length<3){toast("Describe the scene first.");$("#sceneIn").focus();return}
+    const ctrl=new AbortController();this.setBusy("Painting your scene…",.2);try{const m=this.app.prefs.model,b=await this.app.ai.generate({prompt:p+", empty background scene, no people",ratio:this.ratioKey(),style:"auto",model:m==="puter"||m.startsWith("byok:")?m:"free",signal:ctrl.signal,onStatus:t=>this.setBusy(t,.4)});
+      this.st.bg=await loadImage(b);this.st.bgKind="img";this.syncUI();this.dirty=true;this.commit()}catch(e){toast(e.message.slice(0,200))}this.setBusy(false)}
+  ratioKey(){const r=this.W/this.H;let best="1:1",bd=9;Object.keys(RATIOS).forEach(k=>{const d=Math.abs(Math.log(r/(RATIOS[k][2]/RATIOS[k][3])));if(d<bd){bd=d;best=k}});return best}
+  async exportBlob(kind){this.render();if(kind==="jpg"){const c=document.createElement("canvas");c.width=this.W;c.height=this.H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(this.fc,0,0);return canvasBlob(c,"image/jpeg",.95)}return canvasBlob(this.fc,"image/png")}
+  async exportTo(kind){if(!this.st.src)return;try{const b=await this.exportBlob(kind==="jpg"?"jpg":"png");
+    if(kind==="png"){saveBlob(b,"gleam-"+Date.now()+".png");toast("Saved as PNG.")}else if(kind==="jpg"){saveBlob(b,"gleam-"+Date.now()+".jpg");toast("Saved as JPG.")}
+    else if(kind==="copy")await this.app.share.copyImage(b);else{await this.app.addImage(b,{prompt:this.prompt||"Edited in the photo studio",ratio:this.ratioKey(),style:"auto",model:"studio"});this.close();toast("Added to your chat.")}}
+    catch(e){toast("Couldn’t export that image. Please try again.")}}
+}
+
+/* ---------------- Module 4: ShareAndInviteEngine ---------------- */
+class ShareAndInviteEngine{
+  constructor(app){this.app=app;this.cur=null}
+  base(){return location.protocol==="file:"?location.href.split(/[?#]/)[0]:location.origin+location.pathname}
+  url(p){const q=new URLSearchParams({prompt:p.prompt||"",ratio:p.ratio||"1:1",style:p.style||"auto",invite:"1"});return this.base()+"?"+q.toString()}
+  async copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+    try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand("copy");ta.remove();return ok}catch(e){return false}}
+  async copyImage(blob){try{const png=await toPng(blob);if(navigator.clipboard&&window.ClipboardItem&&window.isSecureContext){await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);toast("Image copied.");return true}}catch(e){}
+    try{saveBlob(await toPng(blob),"gleam-art.png");toast("Your browser can’t copy images, so it was downloaded instead.")}catch(e){toast("Couldn’t copy that image.")}return false}
+  async open(p,skipNative){p=p||{};this.cur=p;const url=this.url(p);
+    if(p.blob&&!skipNative){try{const file=new File([await toPng(p.blob)],"gleam-art.png",{type:"image/png"});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Made with Gleam",text:p.prompt?"“"+p.prompt.slice(0,120)+"”":"Made with Gleam",url});return}}
+      catch(e){if(e&&e.name==="AbortError")return}}
+    this.showModal(p,url)}
+  showModal(p,url){const m=$("#shareM"),prev=$("#sharePrev");if(this._pu){URL.revokeObjectURL(this._pu);this._pu=null}
+    if(p.blob){this._pu=URL.createObjectURL(p.blob);$("#sharePrevImg").src=this._pu;$("#sharePrevTx").textContent=p.prompt||"My Gleam creation";prev.hidden=false}else prev.hidden=true;
+    $("#shImg").hidden=!p.blob;const text=(p.prompt?"I made this with Gleam: “"+p.prompt.slice(0,100)+"”. Try it free: ":"Try Gleam, a free AI image studio: ");
+    $("#shWa").href="https://wa.me/?text="+encodeURIComponent(text+url);$("#shTg").href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
+    $("#shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);$("#shMail").href="mailto:?subject="+encodeURIComponent("Come create with me on Gleam")+"&body="+encodeURIComponent(text+url);
+    const lb=$("#shLink"),ib=$("#shImg");lb.onclick=async()=>{const ok=await this.copyText(url);this.flash(lb,ok?"Copied!":"Copy failed",ok);if(!ok)toast("Couldn’t copy. Long-press the link to copy it: "+url)};
+    ib.onclick=async()=>{const ok=await this.copyImage(p.blob);if(ok)this.flash(ib,"Copied!",true)};this.app.openModal(m,lb)}
+  flash(b,t,ok){const s=b.querySelector("span"),old=s.textContent,ic=b.querySelector("svg use");s.textContent=t;const oh=ic.getAttribute("href");if(ok)ic.setAttribute("href","#i-check");setTimeout(()=>{s.textContent=old;ic.setAttribute("href",oh)},1800)}
+}
+
+/* ---------------- Module 5: PWAManager ---------------- */
+class PWAManager{
+  constructor(app){this.app=app;this.dp=null}
+  async init(){this.manifest();this.sw();const standalone=(typeof matchMedia==="function"&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;if(standalone)$("#installBtn").hidden=true;
+    addEventListener("beforeinstallprompt",e=>{e.preventDefault();this.dp=e});addEventListener("appinstalled",()=>{$("#installBtn").hidden=true;toast("Gleam is installed.")});
+    $("#installBtn").onclick=async()=>{if(this.dp){try{this.dp.prompt();await this.dp.userChoice}catch(e){}this.dp=null}else this.app.openModal($("#installM"))}}
+  manifest(){fetch("manifest.webmanifest").then(r=>{if(!r.ok)throw 0}).catch(()=>{try{const base=location.href.split(/[?#]/)[0],svg=c=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#8b7cff"/><path d="M43.5 22.4A15 15 0 1 0 47 32H34" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+      m={name:"Gleam — Free AI Image Studio",short_name:"Gleam",start_url:base,scope:base,display:"standalone",background_color:"#212121",theme_color:"#212121",icons:[{src:svg(),sizes:"192x192",type:"image/svg+xml",purpose:"any"},{src:svg(),sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};
+      $("#manifestLink").href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}))}catch(e){}})}
+  sw(){try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+
+/* ---------------- App ---------------- */
+class App{
+  constructor(){this.prefs=Prefs.load();this.store=new IndexedDBStore();this.ai=new AIGenerationEngine(this);this.studio=new PhotoStudioCanvas(this);this.share=new ShareAndInviteEngine(this);this.pwa=new PWAManager(this);
+    this.session=null;this.urls=[];this.blobs=new Map();this.busy=false;this.ctrl=null;this.invite=null;this.menu=null;this.openers=[]}
+  async init(){await this.store.open();this.applyTheme();this.bind();this.pwa.init();this.readInvite();this.newSession();await this.renderHistory();this.renderStream();this.updatePills();this.updateComposer();window.__ready=true}
+  /* ----- theme ----- */
+  theme(){return document.documentElement.dataset.theme}
+  applyTheme(t){if(t){this.prefs.theme=t;Prefs.save(this.prefs)}const d=document.documentElement.dataset.theme=this.prefs.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+    $("#themeTx").textContent=d==="dark"?"Light theme":"Dark theme";$("#themeIc").innerHTML='<use href="#i-'+(d==="dark"?"sun":"moon")+'"/>';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==="dark"?"#212121":"#ffffff"}
+  /* ----- modals & menus ----- */
+  openModal(m,focus){this.openers.push(document.activeElement);m.classList.add("show");setTimeout(()=>{(focus||m.querySelector("button,input,a"))?.focus()},30)}
+  closeModal(m){m.classList.remove("show");const o=this.openers.pop();try{o&&o.focus&&o.focus()}catch(e){}}
+  topModal(){const a=$$(".modal.show");return a[a.length-1]}
+  confirm(title,text,ok){return new Promise(res=>{$("#confT").textContent=title;$("#confP").textContent=text;$("#confYes").textContent=ok||"OK";const m=$("#confirmM"),done=v=>{$("#confYes").onclick=$("#confNo").onclick=null;this.closeModal(m);res(v)};$("#confYes").onclick=()=>done(true);$("#confNo").onclick=()=>done(false);this.openModal(m,$("#confNo"))})}
+  closeMenu(){if(this.menu){this.menu.m.remove();this.menu.a.setAttribute("aria-expanded","false");this.menu=null}}
+  openMenu(a,items,cur,pick,up){const same=this.menu&&this.menu.a===a;this.closeMenu();if(same)return;const m=document.createElement("div");m.className="menu";m.setAttribute("role","menu");
+    items.forEach(it=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",String(it.v===cur));b.innerHTML="<span>"+esc(it.t)+(it.s?"<small>"+esc(it.s)+"</small>":"")+"</span>"+(it.v===cur?IC("check"):"");b.onclick=()=>{this.closeMenu();pick(it.v)};m.appendChild(b)});
+    document.body.appendChild(m);const r=a.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;m.style.left=Math.max(8,Math.min(r.left,innerWidth-mw-8))+"px";if(up&&r.top>mh+16)m.style.bottom=(innerHeight-r.top+8)+"px";else m.style.top=Math.min(r.bottom+6,innerHeight-mh-8)+"px";
+    a.setAttribute("aria-expanded","true");this.menu={m,a};(m.querySelector('[aria-checked=true]')||m.querySelector("button")).focus()}
+  /* ----- sessions ----- */
+  newSession(){this.revoke();this.session={id:uid(),title:"New creation",created:Date.now(),updated:Date.now(),messages:[]}}
+  revoke(){this.urls.forEach(u=>URL.revokeObjectURL(u));this.urls=[];this.blobs.clear()}
+  async saveSession(){if(!this.session.messages.length)return;this.session.updated=Date.now();await this.store.put("sessions",JSON.parse(JSON.stringify(this.session)));await this.renderHistory()}
+  async openSession(id){if(this.busy)return;const s=await this.store.get("sessions",id);if(!s)return;this.revoke();this.session=s;this.closeDrawer();await this.renderStream();await this.renderHistory()}
+  group(ts){const d=new Date(),sod=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),day=864e5;return ts>=sod?"Today":ts>=sod-day?"Yesterday":ts>=sod-7*day?"Previous 7 Days":"Older"}
+  async renderHistory(){const all=(await this.store.all("sessions")).filter(s=>s.messages&&s.messages.length).sort((a,b)=>b.updated-a.updated),h=$("#hist");h.innerHTML="";
+    if(!all.length){h.innerHTML='<p class="hempty">Your creations will appear here.</p>';return}let last="";
+    all.forEach(s=>{const g=this.group(s.updated);if(g!==last){last=g;const e=document.createElement("div");e.className="hg";e.textContent=g;h.appendChild(e)}
+      const row=document.createElement("div");row.className="hitem"+(this.session&&s.id===this.session.id?" on":"");row.setAttribute("role","group");
+      const b=document.createElement("button");b.type="button";b.className="t";b.style.cssText="flex:1;min-width:0;text-align:left;min-height:44px";b.textContent=s.title;b.setAttribute("aria-label","Open "+s.title);b.onclick=()=>this.openSession(s.id);
+      const d=document.createElement("button");d.type="button";d.className="del";d.setAttribute("aria-label","Delete "+s.title);d.setAttribute("data-tip","Delete");d.innerHTML=IC("trash");d.onclick=async e=>{e.stopPropagation();if(await this.confirm("Delete this creation?","This removes the conversation and its images from this device.","Delete")){await this.deleteSession(s)}};
+      row.appendChild(b);row.appendChild(d);h.appendChild(row)})}
+  async deleteSession(s){for(const m of s.messages)if(m.assetId)await this.store.del("assets",m.assetId);await this.store.del("sessions",s.id);if(this.session&&this.session.id===s.id){this.newSession();await this.renderStream()}await this.renderHistory()}
+  /* ----- stream ----- */
+  async renderStream(){const col=$("#col");col.innerHTML="";this.revoke();const msgs=this.session.messages;
+    if(!msgs.length){col.appendChild(this.welcome());return}for(const m of msgs)col.appendChild(await this.msgEl(m));this.scrollEnd()}
+  scrollEnd(){const s=$("#stream");s.scrollTo({top:s.scrollHeight,behavior:"instant"})}
+  welcome(){const w=document.createElement("div");w.className="welcome";
+    w.innerHTML=(this.invite?'<div class="invite" id="invB"><p>Your friend invited you to Gleam! Ready to create “'+esc(this.invite.prompt.slice(0,120))+'”?</p><button class="btn cta" id="invGo" type="button">Generate now</button></div>':"")+'<svg class="logo" role="img" aria-label="Gleam"><use href="#logo"/></svg><h1>What will you create?</h1><p>Describe it in your own words. A picture appears in seconds.</p><div class="starters" id="starters"></div>';
+    [["Cozy cabin","A cozy cabin in a snowy forest at dusk, warm glowing windows"],["Friendly robot","A friendly little robot watering plants in a sunny garden"],["Dream city","A floating city above the clouds at sunrise"],["Pet portrait","A fluffy golden retriever puppy, soft studio light"]].forEach(([t,p])=>{const b=document.createElement("button");b.type="button";b.className="starter";b.innerHTML="<b>"+t+"</b><span>"+p+"</span>";b.onclick=()=>this.send(p);w.querySelector("#starters").appendChild(b)});
+    const g=w.querySelector("#invGo");if(g)g.onclick=()=>{const p=this.invite.prompt;this.invite=null;this.send(p)};return w}
+  async assetUrl(id){let b=this.blobs.get(id);if(!b){const a=await this.store.get("assets",id);b=a&&a.blob;if(b)this.blobs.set(id,b)}if(!b)return null;const u=URL.createObjectURL(b);this.urls.push(u);return{u,b}}
+  async msgEl(m){const d=document.createElement("div");d.className="msg "+(m.role==="user"?"user":"ai");d.dataset.id=m.id;
+    if(m.type==="text"){if(m.role==="user"){d.innerHTML='<div class="bubble"></div>';d.firstChild.textContent=m.text}else{d.innerHTML='<div class="aitext"></div>';d.firstChild.textContent=m.text}return d}
+    const a=await this.assetUrl(m.assetId);if(!a){d.innerHTML='<p class="note">This image is no longer on this device.</p>';return d}
+    if(m.role==="user"){d.innerHTML='<div class="bubble"><img alt="Your photo"></div>';d.querySelector("img").src=a.u;return d}
+    const rr=RATIOS[m.ratio]||RATIOS["1:1"];d.innerHTML='<div class="imgcard"><div class="fr"><img alt=""></div><div class="acts"></div></div>';const im=d.querySelector("img");im.addEventListener("load",()=>this.scrollEnd());im.src=a.u;im.alt=m.prompt||"Generated image";im.onclick=()=>{$("#lb img").src=a.u;$("#lb").classList.add("show")};
+    [["edit","Edit Photo","edit"],["regen","Regenerate","refresh"],["dl","Download PNG","dl"],["copy","Copy","copy"],["share","Share","share"]].forEach(([k,t,ic])=>{const b=document.createElement("button");b.type="button";b.className="act";b.setAttribute("aria-label",t);b.innerHTML=IC(ic)+"<span>"+t+"</span>";
+      b.onclick=async()=>{if(k==="edit")this.studio.open(a.b,{prompt:m.prompt,ratio:m.ratio});else if(k==="regen")this.generate(m.prompt,{ratio:m.ratio,style:m.style,model:this.prefs.model});else if(k==="dl"){try{saveBlob(await toPng(a.b),"gleam-"+Date.now()+".png")}catch(e){toast("Couldn’t save that image.")}}else if(k==="copy")this.share.copyImage(a.b);else this.share.open({blob:a.b,prompt:m.prompt,ratio:m.ratio,style:m.style})};d.querySelector(".acts").appendChild(b)});return d}
+  appendEl(el){const c=$("#col"),w=c.querySelector(".welcome");if(w)w.remove();c.appendChild(el);this.scrollEnd()}
+  pending(ratio){const rr=RATIOS[ratio]||RATIOS["1:1"],d=document.createElement("div");d.className="msg ai";d.innerHTML='<div class="pend"><div class="sk"></div><div class="pulse"><i></i><span class="st">Starting…</span><span class="el">0s</span></div></div>';d.querySelector(".sk").style.aspectRatio=rr[2]+"/"+rr[3];
+    const t0=Date.now(),iv=setInterval(()=>{if(!d.isConnected){clearInterval(iv);return}d.querySelector(".el").textContent=Math.round((Date.now()-t0)/1000)+"s"},1000);this.appendEl(d);return{el:d,status:t=>{const s=d.querySelector(".st");if(s)s.textContent=t}}}
+  note(t){const d=document.createElement("div");d.className="msg ai";d.innerHTML='<p class="note"></p>';d.firstChild.textContent=t;this.appendEl(d)}
+  async addMsg(m){m.id=uid();this.session.messages.push(m);if(m.role==="user"&&this.session.title==="New creation"&&m.text)this.session.title=m.text.slice(0,48);await this.saveSession();return m}
+  async addImage(blob,meta,role){const assetId=uid();this.blobs.set(assetId,blob);await this.store.put("assets",{id:assetId,blob,mime:blob.type});const m=await this.addMsg(Object.assign({role:role||"assistant",type:"image",assetId},meta));this.appendEl(await this.msgEl(m));return m}
+  errorEl(msg,retry,prompt,ratio){const d=document.createElement("div");d.className="msg ai";d.innerHTML='<div class="err"><p></p><div class="r"><button class="btn cta" type="button">Try again</button><button class="btn" type="button">Make quick art instead</button></div></div>';d.querySelector("p").textContent=msg+" ";
+    const bs=d.querySelectorAll("button");bs[0].onclick=()=>{d.remove();retry()};bs[1].onclick=async()=>{d.remove();try{await this.addImage(await quickArt(prompt,ratio),{prompt,ratio,style:"auto",model:"quick"})}catch(e){toast("Couldn’t make quick art.")}};this.appendEl(d)}
+  /* ----- sending ----- */
+  setBusy(b){this.busy=b;this.updateComposer()}
+  updateComposer(){const has=$("#aip").value.trim().length>0,s=$("#sendBtn");s.disabled=!this.busy&&!has;$("#sendIc").innerHTML='<use href="#i-'+(this.busy?"stop":"up")+'"/>';s.setAttribute("aria-label",this.busy?"Stop":"Send");$("#aip").setAttribute("aria-busy",String(this.busy))}
+  grow(){const t=$("#aip");t.style.height="auto";t.style.height=Math.min(160,t.scrollHeight)+"px"}
+  async send(text){text=(text||"").trim();if(!text||this.busy)return;$("#aip").value="";this.grow();this.updateComposer();
+    await this.addMsg({role:"user",type:"text",text});this.appendEl(await this.msgEl(this.session.messages[this.session.messages.length-1]));
+    if(/^(\/ask\s+|\?\s*)/i.test(text))return this.runChat(text.replace(/^(\/ask\s+|\?\s*)/i,""));
+    this.generate(text,{ratio:this.prefs.aspectRatio,style:this.prefs.stylePreset,model:this.prefs.model})}
+  async generate(prompt,o){if(this.busy)return;this.setBusy(true);const ctrl=this.ctrl=new AbortController(),pend=this.pending(o.ratio);
+    try{const blob=await this.ai.generate({prompt,ratio:o.ratio,style:o.style,model:o.model,signal:ctrl.signal,onStatus:t=>pend.status(t)});if(!/^image\//.test(blob.type))throw new Error("The service did not return an image.");pend.el.remove();await this.addImage(blob,{prompt,ratio:o.ratio,style:o.style,model:o.model})}
+    catch(e){pend.el.remove();if(e.name==="AbortError"||ctrl.signal.aborted)this.note("Stopped. Nothing was saved.");else this.errorEl(e.message,()=>this.generate(prompt,o),prompt,o.ratio)}finally{this.setBusy(false);this.ctrl=null}}
+  async runChat(q){this.setBusy(true);const ctrl=this.ctrl=new AbortController(),d=document.createElement("div");d.className="msg ai";d.innerHTML='<div class="aitext"></div><div class="pulse"><i></i><span>Thinking…</span></div>';this.appendEl(d);const tx=d.querySelector(".aitext");
+    try{const out=await this.ai.chat(q,t=>{tx.textContent=t;this.scrollEnd()},ctrl.signal);d.querySelector(".pulse")?.remove();await this.addMsg({role:"assistant",type:"text",text:out.trim()})}
+    catch(e){d.remove();if(e.name==="AbortError"||ctrl.signal.aborted)this.note("Stopped.");else this.errorEl("I couldn’t reach the chat helper right now.",()=>this.runChat(q),q,"1:1")}finally{this.setBusy(false);this.ctrl=null}}
+  async handleFile(f){if(!f||!/^image\//.test(f.type)){toast("Please choose a photo (JPG, PNG or WebP).");return}
+    try{const i=await loadImage(f);let b=f;const d=dimOf(i),m=Math.max(d[0],d[1]);if(m>2048){const k=2048/m,c=document.createElement("canvas");c.width=Math.round(d[0]*k);c.height=Math.round(d[1]*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);b=await canvasBlob(c,"image/jpeg",.92)}
+      await this.addImage(b,{prompt:"My photo",ratio:"1:1",style:"auto",model:"upload"},"user");this.studio.open(b,{prompt:"My photo"})}catch(e){toast(e.message||"That photo could not be opened.")}}
+  readInvite(){try{const q=new URLSearchParams(location.search),p=q.get("prompt");if(!p&&q.get("invite")!=="1")return;const r=q.get("ratio"),s=q.get("style");if(r&&RATIOS[r])this.prefs.aspectRatio=r;if(s&&STYLES[s])this.prefs.stylePreset=s;
+    if(p){this.invite={prompt:p.slice(0,600)};$("#aip").value=p.slice(0,600);setTimeout(()=>this.grow(),0)}history.replaceState(null,"",location.pathname)}catch(e){}}
+  updatePills(){$("#shapeTx").textContent=RATIOS[this.prefs.aspectRatio][0];$("#styleTx").textContent=STYLES[this.prefs.stylePreset][0];$("#modelTx").textContent=this.modelName(this.prefs.model)}
+  models(){return[{v:"free",t:"Gleam Free • Unlimited",s:"Fast and free"},{v:"realism",t:"Flux Realism",s:"Photo-like detail"},{v:"anime",t:"Anime & Art",s:"Illustrated looks"},{v:"puter",t:"Puter AI",s:"Free backup service"}].concat(this.prefs.byokConfig.map(p=>({v:"byok:"+p.id,t:p.name,s:p.model})))}
+  modelName(v){const m=this.models().find(x=>x.v===v);return m?m.t:"Gleam Free • Unlimited"}
+  /* ----- keys ----- */
+  renderKeys(){const l=$("#plist");l.innerHTML="";this.prefs.byokConfig.forEach(p=>{const r=document.createElement("div");r.className="pi";const s=document.createElement("span");s.textContent=p.name+" · "+p.model;const b=document.createElement("button");b.type="button";b.className="icon";b.setAttribute("aria-label","Remove "+p.name);b.innerHTML=IC("trash");
+    b.onclick=()=>{this.prefs.byokConfig=this.prefs.byokConfig.filter(x=>x!==p);if(this.prefs.model==="byok:"+p.id)this.prefs.model="free";Prefs.save(this.prefs);this.updatePills();this.renderKeys()};r.appendChild(s);r.appendChild(b);l.appendChild(r)})}
+  preset(n){const P={"Hugging Face":{type:"hf",name:"Hugging Face",base:"",model:"black-forest-labs/FLUX.1-schnell",sz:"none",rf:""},"OpenAI":{type:"oai",name:"OpenAI",base:"https://api.openai.com/v1",model:"gpt-image-1",sz:"size",rf:""},"Together AI":{type:"oai",name:"Together AI",base:"https://api.together.xyz/v1",model:"black-forest-labs/FLUX.1-schnell-Free",sz:"wh",rf:"base64"},"Other":{type:"oai",name:"",base:"",model:"",sz:"size",rf:""}}[n];
+    $("#kType").value=P.type;$("#kName").value=P.name;$("#kBase").value=P.base;$("#kModel").value=P.model;$("#kSz").value=P.sz;$("#kRf").value=P.rf;$("#kBaseW").hidden=P.type==="hf"}
+  async saveKey(){const p={id:uid(),type:$("#kType").value,name:$("#kName").value.trim(),base:$("#kBase").value.trim(),model:$("#kModel").value.trim(),key:$("#kKey").value.trim(),sz:$("#kSz").value,rf:$("#kRf").value.trim()};
+    if(!p.name)return toast("Give this key a name.");if(!p.model)return toast("Enter the model name.");if(!p.key)return toast("Paste your API key.");if(p.type==="oai"&&!/^https:\/\/\S+$/.test(p.base))return toast("The web address must start with https://");
+    const b=$("#kSave");b.disabled=true;b.textContent="Checking…";try{const ok=await this.ai.check(p);this.prefs.byokConfig.push(p);this.prefs.model="byok:"+p.id;Prefs.save(this.prefs);this.updatePills();this.renderKeys();$("#kKey").value="";
+      toast(ok?"Connected! Key saved locally in your browser.":"Saved locally, but it could not be verified from here. Try an image to confirm.")}catch(e){toast(e.message)}b.disabled=false;b.textContent="Test & Save"}
+  /* ----- drawer ----- */
+  mobile(){return matchMedia("(max-width:767px)").matches}
+  toggleSide(open){const a=$("#app");if(this.mobile()){a.classList.toggle("drawer",open);$("#sideOpen").hidden=false}else{a.classList.toggle("collapsed",!open);$("#sideOpen").hidden=open}}
+  closeDrawer(){if(this.mobile())$("#app").classList.remove("drawer")}
+  /* ----- bind ----- */
+  bind(){const q=id=>$("#"+id);
+    q("composer").addEventListener("submit",e=>{e.preventDefault();if(this.busy){this.ctrl&&this.ctrl.abort();return}this.send(q("aip").value)});
+    q("aip").addEventListener("input",()=>{this.grow();this.updateComposer()});q("aip").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();q("composer").requestSubmit()}});
+    q("plusBtn").onclick=()=>q("file").click();q("file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";this.handleFile(f)});
+    q("shapeBtn").onclick=e=>this.openMenu(e.currentTarget,Object.keys(RATIOS).map(k=>({v:k,t:RATIOS[k][1]})),this.prefs.aspectRatio,v=>{this.prefs.aspectRatio=v;Prefs.save(this.prefs);this.updatePills()},true);
+    q("styleBtn").onclick=e=>this.openMenu(e.currentTarget,Object.keys(STYLES).map(k=>({v:k,t:STYLES[k][0]})),this.prefs.stylePreset,v=>{this.prefs.stylePreset=v;Prefs.save(this.prefs);this.updatePills()},true);
+    q("modelBtn").onclick=e=>this.openMenu(e.currentTarget,this.models(),this.prefs.model,v=>{this.prefs.model=v;Prefs.save(this.prefs);this.updatePills()},false);
+    q("improveBtn").onclick=async()=>{const t=q("aip").value.trim();if(t.length<3){toast("Type a few words first, then I’ll make them better.");q("aip").focus();return}if(this.busy)return;this.setBusy(true);q("aip").setAttribute("aria-busy","true");const ctrl=this.ctrl=new AbortController();
+      try{q("aip").value=await this.ai.improve(t,ctrl.signal);this.grow();toast("Prompt improved. Tap send when you’re ready.")}catch(e){if(e.name!=="AbortError"){q("aip").value=AIGenerationEngine.enhance(t,"photo");this.grow();toast("The helper is busy, so I added quality words instead.")}}finally{this.setBusy(false);this.ctrl=null}};
+    const nw=()=>{if(this.busy)return;this.newSession();this.renderStream();this.renderHistory();this.closeDrawer();q("aip").focus()};q("newSide").onclick=nw;q("newTop").onclick=nw;
+    q("sideClose").onclick=()=>this.toggleSide(false);q("sideOpen").onclick=()=>this.toggleSide(true);q("backdrop").onclick=()=>this.closeDrawer();
+    q("themeBtn").onclick=()=>this.applyTheme(this.theme()==="dark"?"light":"dark");
+    q("keysBtn").onclick=()=>{this.renderKeys();if(!q("kModel").value)this.preset("Hugging Face");this.openModal(q("keysM"),q("kName"))};
+    q("presetChips").append(...["Hugging Face","OpenAI","Together AI","Other"].map(n=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;b.onclick=()=>this.preset(n);return b}));
+    q("kType").onchange=()=>{q("kBaseW").hidden=q("kType").value==="hf"};q("kSave").onclick=()=>this.saveKey();
+    q("shareTop").onclick=async()=>{const last=[...this.session.messages].reverse().find(m=>m.type==="image"&&m.role==="assistant");if(last){const a=await this.assetUrl(last.assetId);this.share.open({blob:a&&a.b,prompt:last.prompt,ratio:last.ratio,style:last.style})}else this.share.open({prompt:q("aip").value.trim(),ratio:this.prefs.aspectRatio,style:this.prefs.stylePreset},true)};
+    q("inviteBtn").onclick=()=>{this.closeDrawer();this.share.open({prompt:"",ratio:this.prefs.aspectRatio,style:this.prefs.stylePreset},true)};
+    $$("[data-close]").forEach(b=>b.onclick=()=>this.closeModal(b.closest(".modal")));$$(".modal").forEach(m=>m.addEventListener("mousedown",e=>{if(e.target===m&&m.id!=="studio")this.closeModal(m)}));
+    q("lb").onclick=()=>q("lb").classList.remove("show");
+    document.addEventListener("mousedown",e=>{if(this.menu&&!this.menu.m.contains(e.target)&&!this.menu.a.contains(e.target))this.closeMenu()});
+    document.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+      if(e.key==="Escape"){if(this.menu)return this.closeMenu();if(q("lb").classList.contains("show"))return q("lb").classList.remove("show");const t=this.topModal();if(t){if(t.id==="studio")this.studio.close();else this.closeModal(t)}else if(this.mobile())this.closeDrawer();return}
+      if(mod&&e.shiftKey&&k==="o"){e.preventDefault();q("newTop").click();return}
+      if(this.studio.isOpen&&mod){if(k==="z"&&!e.shiftKey){e.preventDefault();this.studio.undo()}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();this.studio.redo()}}
+      if(e.key==="Tab"){const t=this.topModal();if(t){const f=$$("button:not([disabled]),input,select,a[href],textarea,summary",t).filter(x=>x.offsetParent!==null);if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}}});
+    let dc=0;addEventListener("dragenter",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files")){dc++;q("veil").classList.add("on")}});addEventListener("dragleave",()=>{dc=Math.max(0,dc-1);if(!dc)q("veil").classList.remove("on")});
+    addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>{e.preventDefault();dc=0;q("veil").classList.remove("on");const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)this.handleFile(f)});
+    document.addEventListener("paste",e=>{const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();this.handleFile(f)}});
+    if(this.mobile()){q("sideOpen").hidden=false}matchMedia("(max-width:767px)").addEventListener&&matchMedia("(max-width:767px)").addEventListener("change",()=>{q("app").classList.remove("drawer");q("sideOpen").hidden=this.mobile()?false:!q("app").classList.contains("collapsed")})}
+}
+const app=new App();
+window.__gleam={reset(){app.ai.lastPoll=0},app,depthComposite:(d,s)=>app.studio.depthComposite(d,s)};
+app.init().catch(e=>{console.warn(e);toast("Gleam started in a limited mode.")});
+</script>
+</body>
+</html>
